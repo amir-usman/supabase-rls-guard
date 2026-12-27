@@ -1,0 +1,18 @@
+# Fail the build if a table becomes readable with the public anon key.
+# Add SUPABASE_ANON_KEY (the public anon/publishable key) as a repo secret.
+name: rls-guard
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Supabase RLS Guard
+        env:
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          git clone --depth 1 https://github.com/amir-usman/supabase-rls-guard /tmp/guard
+          python3 /tmp/guard/bin/supabase_rls_guard.py check --json
