@@ -1,0 +1,8 @@
+{
+  "project_url": "https://your-project-ref.supabase.co",
+  "anon_key_env": "SUPABASE_ANON_KEY",
+  "tables": ["profiles", "orders", "notes"],
+  "public_tables": ["blog_posts"],
+  "owner_column": "user_id",
+  "i_own_this_project": true
+}

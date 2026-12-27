@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supabase-rls-guard"
+version = "0.1.0"
+description = "Plug-and-play launch check for your own Supabase project: read-only anon-key probe shows which tables anyone can read, with a launch score, review-first owner-only fix SQL, CI exit codes and an agent-readable JSON report. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Amir Usman" }]
+keywords = ["supabase", "rls", "row-level-security", "security", "vibe-coding", "muse", "ai-agent", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/amir-usman/supabase-rls-guard"
+
+[project.scripts]
+supabase-rls-guard = "supabase_rls_guard.cli:main"
+
+[tool.setuptools]
+packages = ["supabase_rls_guard"]
